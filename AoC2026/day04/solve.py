@@ -22,27 +22,28 @@ class Solution:
                             stamp = stamp[:j] + sub_line[j] + stamp[j + 1 :]
             return True, stamp
 
+        # This is the solution for part 2: to get part one you have to go
+        # through each line and produce a valid set_instr for it
         with open(INPUT) as f:
-            for line in f:
-                line = line.strip()
+            line = ""
+            for l in f:
+                line += l.strip()
 
                 valid = False
                 set_instr = ""
 
-                while not valid:
-                    set_instr += line[len(set_instr)]
-                    new_line = (
-                        line
-                        if (len(line) % len(set_instr)) == 0
-                        else (
-                            line + "?" * (len(set_instr) - (len(line) % len(set_instr)))
-                        )
-                    )
+            while not valid:
+                set_instr += line[len(set_instr)]
+                new_line = (
+                    line
+                    if (len(line) % len(set_instr)) == 0
+                    else (line + "?" * (len(set_instr) - (len(line) % len(set_instr))))
+                )
 
-                    valid, seal = compare(set_instr, new_line)
-                    print("valid, seal: ", valid, seal)
+                valid, seal = compare(set_instr, new_line)
+                print("valid, seal: ", valid, seal)
 
-                tot_instr += len(set_instr)
+            tot_instr += len(set_instr)
 
         return tot_instr
 
