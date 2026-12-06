@@ -29,8 +29,8 @@ class Solution:
             for l in f:
                 line += l.strip()
 
-                valid = False
-                set_instr = ""
+            valid = False
+            set_instr = ""
 
             while not valid:
                 set_instr += line[len(set_instr)]
